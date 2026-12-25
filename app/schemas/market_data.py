@@ -10,3 +10,5 @@ class StockPrice(BaseModel):
     close: Decimal = Field(gt=0)
     volume: int = Field(ge=0)
     timestamp: datetime
+class HistoricalPriceRequest(BaseModel):
+    prices: list[StockPrice] = Field(min_length=1)
