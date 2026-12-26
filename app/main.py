@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from app.api.market_data import router as market_data_router
 from app.api.returns import router as returns_router
+from app.api.risk import router as risk_router
 app = FastAPI(
     title="FinSight AI API",
     description="A fintech analytics backend API",
@@ -8,6 +9,7 @@ app = FastAPI(
 )
 app.include_router(market_data_router)
 app.include_router(returns_router)
+app.include_router(risk_router)
 @app.get("/")
 def root():
     return {"message": "FinSight AI API is running"}
