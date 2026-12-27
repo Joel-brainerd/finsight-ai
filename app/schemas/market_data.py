@@ -12,3 +12,4 @@ class StockPrice(BaseModel):
     timestamp: datetime
 class HistoricalPriceRequest(BaseModel):
     prices: list[StockPrice] = Field(min_length=1)
+
