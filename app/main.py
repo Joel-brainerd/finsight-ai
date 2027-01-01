@@ -6,6 +6,7 @@ from app.api.stock_analysis import router as stock_analysis_router
 from app.api.financial_metrics import router as financial_metrics_router
 from app.api.financial_growth import router as financial_growth_router
 from app.api.financial_health import router as financial_health_router
+from app.api.company_research import router as company_research_router
 app = FastAPI(
     title="FinSight AI API",
     description="A fintech analytics backend API",
@@ -18,6 +19,7 @@ app.include_router(stock_analysis_router)
 app.include_router(financial_metrics_router)
 app.include_router(financial_growth_router)
 app.include_router(financial_health_router)
+app.include_router(company_research_router)
 @app.get("/")
 def root():
     return {"message": "FinSight AI API is running"}
